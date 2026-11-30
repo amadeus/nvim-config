@@ -1,0 +1,10 @@
+#!/bin/sh
+set -eu
+
+rex="${REX_BIN_DIR:+$REX_BIN_DIR/}rex"
+block=${REX_BLOCK:?}
+
+# Look up the owner on each open because a different client can take over the pane.
+size=$("$rex" --autostart=false block call -b "$block" size)
+client=$(printf '%s\n' "$size" | jq -er '.owner | strings | select(length > 0)')
+exec "$rex" --autostart=false -C "$client" do client.url.open -s "$block" -b "$block" "url=$1"
