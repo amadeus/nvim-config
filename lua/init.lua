@@ -81,7 +81,7 @@ vim.opt.breakindent = false
 
 -- Cursor settings
 vim.opt.guicursor =
-  "n-v:block-Cursor/lCursor-blinkwait300-blinkoff150-blinkon150,ve:ver35-Cursor,o:hor15-Cursor,i-ci-c:ver25-Cursor/lCursor-blinkwait300-blinkoff150-blinkon150,r-cr:hor20-Cursor/lCursor,sm:block-Cursor-blinkwait300-blinkoff150-blinkon150,t:ver25-Cursor"
+  "n-v:block-Cursor/lCursor-blinkwait300-blinkoff150-blinkon150,ve:ver35-Cursor,o:hor15-Cursor,i-ci-c:ver25-Cursor/lCursor-blinkwait300-blinkoff150-blinkon150,r-cr:hor20-Cursor/lCursor,sm:block-Cursor-blinkwait300-blinkoff150-blinkon150,t:ver25-Cursor-blinkwait300-blinkoff150-blinkon150"
 vim.opt.shortmess = "ITFaocCW"
 
 vim.opt.ruler = false
