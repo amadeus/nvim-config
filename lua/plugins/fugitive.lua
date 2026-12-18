@@ -159,6 +159,65 @@ return {
     end, { desc = "Toggle Fugitive status in this tab" })
 
     local fugitive_fix_group = vim.api.nvim_create_augroup("fugitive-fix-group", { clear = true })
+
+    -- A partially staged file appears in both Unstaged and Staged.
+    local function status_section(lines, row)
+      for i = row - 1, 1, -1 do
+        local section = lines[i]:match("^(%a+) %(%d+%)$")
+        if section then
+          return section
+        end
+      end
+    end
+
+    local status_positions = {}
+    vim.api.nvim_create_autocmd("BufWinLeave", {
+      group = fugitive_fix_group,
+      pattern = "fugitive:///*",
+      callback = function(args)
+        if vim.b[args.buf].fugitive_type ~= "index" then
+          return
+        end
+        -- The toggle can close the status window from another split.
+        local win = vim.fn.bufwinid(args.buf)
+        if win == -1 then
+          return
+        end
+        local row, col = unpack(vim.api.nvim_win_get_cursor(win))
+        local lines = vim.api.nvim_buf_get_lines(args.buf, 0, row, false)
+        local file = lines[row]:match("^[A-Z?] (.+)")
+        status_positions[args.file] =
+          { row = row, col = col, file = file, section = file and status_section(lines, row) }
+      end,
+    })
+
+    vim.api.nvim_create_autocmd("User", {
+      group = fugitive_fix_group,
+      pattern = "FugitiveIndex",
+      callback = function()
+        local name = vim.api.nvim_buf_get_name(0)
+        local pos = status_positions[name]
+        if not pos then
+          return
+        end
+        -- Consume once so refreshing the open status buffer keeps its cursor.
+        status_positions[name] = nil
+        local row = math.min(pos.row, vim.api.nvim_buf_line_count(0))
+        if pos.file then
+          local lines = vim.api.nvim_buf_get_lines(0, 0, -1, false)
+          for i, line in ipairs(lines) do
+            if line:match("^[A-Z?] (.+)") == pos.file then
+              row = i
+              if status_section(lines, i) == pos.section then
+                break
+              end
+            end
+          end
+        end
+        vim.api.nvim_win_set_cursor(0, { row, pos.col })
+      end,
+    })
+
     -- Fugitive marks the source before :diffsplit changes its fold settings.
     vim.api.nvim_create_autocmd("BufWinEnter", {
       group = fugitive_fix_group,
