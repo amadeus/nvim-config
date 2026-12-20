@@ -203,14 +203,12 @@ return {
         -- Consume once so refreshing the open status buffer keeps its cursor.
         status_positions[name] = nil
         local row = math.min(pos.row, vim.api.nvim_buf_line_count(0))
-        if pos.file then
+        if pos.file and pos.section then
           local lines = vim.api.nvim_buf_get_lines(0, 0, -1, false)
           for i, line in ipairs(lines) do
-            if line:match("^[A-Z?] (.+)") == pos.file then
+            if line:match("^[A-Z?] (.+)") == pos.file and status_section(lines, i) == pos.section then
               row = i
-              if status_section(lines, i) == pos.section then
-                break
-              end
+              break
             end
           end
         end
