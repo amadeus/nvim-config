@@ -129,7 +129,7 @@ local function SmartGvdiffToggle(diff_cmd)
 end
 
 return {
-  "tpope/vim-fugitive",
+  "amadeus/vim-fugitive",
   version = false,
   config = function()
     vim.keymap.set("n", "<leader>gg", function()
