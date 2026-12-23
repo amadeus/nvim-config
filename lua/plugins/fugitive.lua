@@ -294,10 +294,9 @@ return {
         end
       end,
     })
-    -- In various fugitive buffers, disable signcolumn
     vim.api.nvim_create_autocmd("User", {
       group = fugitive_fix_group,
-      pattern = { "FugitiveIndex", "FugitiveEditor" },
+      pattern = "FugitiveEditor",
       callback = function()
         vim.opt_local.signcolumn = "no"
       end,
