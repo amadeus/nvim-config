@@ -96,9 +96,21 @@ return {
       mode = { "n", "t", "i", "x" },
     },
     {
+      "<leader>aC",
+      "<cmd>Gents! actions<cr>",
+      desc = "Gents: Pick action across sessions",
+      mode = { "n", "t", "i", "x" },
+    },
+    {
       "<leader>ab",
       "<cmd>Gents pick<cr>",
       desc = "Gents: Pick session",
+      mode = { "n", "t", "i", "x" },
+    },
+    {
+      "<leader>aB",
+      "<cmd>Gents! pick<cr>",
+      desc = "Gents: Pick agent across sessions",
       mode = { "n", "t", "i", "x" },
     },
     {
@@ -114,6 +126,12 @@ return {
       mode = { "n", "t", "i", "x" },
     },
     {
+      "<leader>aA",
+      "<cmd>Gents!<cr>",
+      desc = "Gents: Browse all agents on this machine",
+      mode = { "n", "t", "i", "x" },
+    },
+    {
       "<leader>ah",
       "<cmd>Gents hide --all<cr>",
       desc = "Gents: Hide all visible sessions",
@@ -126,11 +144,23 @@ return {
       mode = { "n", "t", "i", "x" },
     },
     {
+      "<leader>aF",
+      "<cmd>Gents! focus<cr>",
+      desc = "Gents: Focus agent across sessions",
+      mode = { "n", "t", "i", "x" },
+    },
+    {
       -- Show the send prompt
       "<leader>sp",
       "<cmd>Gents send<cr>",
       mode = { "n", "x" },
       desc = "Gents: Send context picker",
+    },
+    {
+      "<leader>sP",
+      "<cmd>Gents! send<cr>",
+      mode = { "n", "x" },
+      desc = "Gents: Send context across sessions",
     },
     {
       "<leader>sl",
@@ -139,10 +169,22 @@ return {
       desc = "Gents: Send line or selection",
     },
     {
+      "<leader>sL",
+      "<cmd>Gents! send line<cr>",
+      mode = { "n", "x" },
+      desc = "Gents: Send line or selection across sessions",
+    },
+    {
       "<leader>sf",
       "<cmd>Gents send file<cr>",
       mode = "n",
       desc = "Gents: Send file reference",
+    },
+    {
+      "<leader>sF",
+      "<cmd>Gents! send file<cr>",
+      mode = "n",
+      desc = "Gents: Send file reference across sessions",
     },
     {
       "<leader>sd",
@@ -151,10 +193,22 @@ return {
       desc = "Gents: Send file diagnostics",
     },
     {
+      "<leader>sD",
+      "<cmd>Gents! send diagnostics<cr>",
+      mode = "n",
+      desc = "Gents: Send file diagnostics across sessions",
+    },
+    {
       "<leader>sv",
       "<cmd>Gents send selection<cr>",
       mode = "x",
       desc = "Gents: Copy and send selection",
+    },
+    {
+      "<leader>sV",
+      "<cmd>Gents! send selection<cr>",
+      mode = "x",
+      desc = "Gents: Copy and send selection across sessions",
     },
   },
 }
